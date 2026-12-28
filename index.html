@@ -115,6 +115,9 @@ h2{font-size:clamp(30px,6vw,48px);line-height:1.15;margin-bottom:28px}h2 small{d
 
 
 
+/* Reduce excess vertical space between the hero buttons and the Build highlight cards */
+#about{padding-top:32px}
+
 /* Four About cards: one row on desktop */
 #about .about-cards {
     display: grid;
@@ -186,16 +189,25 @@ nav{display:flex;align-items:center;gap:14px;height:72px}
       Home
      </a>
      <a href="#about">
-      About
+      About Me
+     </a>
+     <a href="#professional-summary">
+      Professional Summary
      </a>
      <a href="#education">
       Education
      </a>
      <a href="#skills">
-      Skills
+      Technical Skills
      </a>
      <a href="#projects">
       Projects
+     </a>
+     <a href="#achievements">
+      Achievements
+     </a>
+     <a href="#resume">
+      Resume
      </a>
      <a href="#contact">
       Contact
@@ -278,7 +290,7 @@ h1 span{background:linear-gradient(90deg,#ff2e4d,#ff8a5c,#ff2e4d);background-siz
    </section>
    <!-- ABOUT SECTION — profile summary and four highlight cards -->
    <section id="about">
-    <div class="about-cards">
+    <div class="about-cards" id="cms-highlights">
      <article class="glass rv">
       <h3>
        Build
@@ -363,11 +375,16 @@ h1 span{background:linear-gradient(90deg,#ff2e4d,#ff8a5c,#ff2e4d);background-siz
 
 
 
+   <section id="professional-summary">
+    <h2><small>PROFILE</small>Professional Summary</h2>
+    <div class="grid"><article class="glass rv" id="cms-professional-summary"><p class="mono">Your professional summary will appear here when published in Sanity.</p></article></div>
+   </section>
+
    <!-- EDUCATION SECTION — college, Class 12 and Class 10 timeline -->
    <section id="education">
     <h2>
      <small>
-      MY JOURNEY
+      SECTION 01 // EDUCATION
      </small>
      Education
     </h2>
@@ -384,6 +401,7 @@ h1 span{background:linear-gradient(90deg,#ff2e4d,#ff8a5c,#ff2e4d);background-siz
        <span>
         Current Degree
        </span>
+       <span class="year-marker">2024–2028</span>
       </div>
       <article class="glass">
        <div class="label">
@@ -564,9 +582,9 @@ h1 span{background:linear-gradient(90deg,#ff2e4d,#ff8a5c,#ff2e4d);background-siz
    <section id="skills">
     <h2>
      <small>
-      WHAT I USE
+      SECTION 02 // TECHNICAL SKILLS
      </small>
-     Skills
+     Technical Skills
     </h2>
     <div class="grid">
      <article class="glass rv" data-c="Languages">
@@ -699,9 +717,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}dialog ul{margin:14p
    <!-- PROJECTS SECTION — project cards, filters and details pop-up -->
    <section id="projects">
     <h2>
-     <small>
-      WHAT I'M BUILDING
-     </small>
+     <small>SECTION 03 // PROJECTS</small>
      Projects
     </h2>
     <p class="mono" style="margin-bottom:16px">
@@ -867,11 +883,11 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}dialog ul{margin:14p
 
 
 
-   <!-- EXPERIENCE & LEADERSHIP SECTION -->
+   <!-- EXPERIENCE SECTION -->
    <section id="experience">
     <h2>
-     <small>SECTION 04 // EXPERIENCE &amp; LEADERSHIP</small>
-     Experience &amp; Leadership
+     <small>SECTION 04 // EXPERIENCE</small>
+     Experience
     </h2>
     <div class="grid">
      <article class="glass rv">
@@ -896,8 +912,8 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}dialog ul{margin:14p
    <!-- CREDENTIALS & HONORS SECTION -->
    <section id="credentials">
     <h2>
-     <small>SECTION 05 // CREDENTIALS &amp; HONORS</small>
-     Credentials &amp; Honors
+     <small>SECTION 05 // CERTIFICATIONS (ACADEMIC)</small>
+     Certifications (Academic)
     </h2>
     <p class="mono" style="margin-bottom:16px">
      Verified certifications, completed courses, workshops and achievements.
@@ -925,8 +941,8 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}dialog ul{margin:14p
    <!-- BEYOND CODE SECTION -->
    <section id="beyond">
     <h2>
-     <small>SECTION 06 // CREATIVE PURSUITS</small>
-     Beyond Code
+     <small>SECTION 06 // CO-CURRICULAR ACTIVITIES</small>
+     Co-curricular Activities (Non-academic)
     </h2>
     <p class="mono" style="margin-bottom:16px">
      Creative interests that complement technology, communication and problem-solving.
@@ -996,10 +1012,19 @@ footer{text-align:center;padding:40px 0 130px;font:13px var(--mono);color:var(--
 
 
 
+   <section id="achievements">
+    <h2><small>SECTION 07 // ACHIEVEMENTS (PLACEMENT)</small>Achievements (Placement)</h2>
+    <div class="grid" id="cms-achievements"><article class="glass rv"><p class="mono">Published achievements will appear here.</p></article></div>
+   </section>
+   <section id="resume">
+    <h2><small>SECTION 08 // MS WORD / RESUME</small>MS Word / Resume</h2>
+    <div class="grid" id="cms-resume"><article class="glass rv"><p class="mono">Your resume download will appear here when published in Sanity.</p></article></div>
+   </section>
+
    <!-- CONTACT SECTION — direct email, professional channels and message form -->
    <section id="contact">
     <h2>
-     <small>SECTION 08 // CORRESPONDENCE &amp; INQUIRIES</small>
+     <small>SECTION 09 // CONTACT</small>
      Let's Build Something.
     </h2>
     <p class="mono" style="margin-bottom:22px">
@@ -1181,6 +1206,49 @@ function draw(){x.clearRect(0,0,W,H);for(const p of P){p.x=(p.x+p.vx+W)%W;p.y=(p
 addEventListener('resize',()=>{size();if(still)draw()});addEventListener('pointermove',e=>m={x:e.clientX,y:e.clientY});size();draw();
  
  
+
+
+// SANITY CMS INTEGRATION — public, read-only access to published portfolio content.
+(async function connectPortfolioCMS(){
+  const SANITY={projectId:'wzquk2ie',dataset:'production',apiVersion:'2025-01-01'};
+  const endpoint=`https://${SANITY.projectId}.api.sanity.io/v${SANITY.apiVersion}/data/query/${SANITY.dataset}`;
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const imageUrl=ref=>{if(!ref)return '';const m=String(ref).match(/image-([a-f0-9]+)-(\d+x\d+)-(\w+)/);return m?`https://cdn.sanity.io/images/${SANITY.projectId}/${SANITY.dataset}/${m[1]}-${m[2]}.${m[3]}`:''};
+  const plain=blocks=>(blocks||[]).map(b=>b.children?.map(c=>c.text||'').join('')||'').filter(Boolean).join('\n\n');
+  const groq=encodeURIComponent('*[!(_id in path("drafts.**"))]');
+  try{
+    const response=await fetch(`${endpoint}?query=${groq}`);
+    if(!response.ok)throw new Error(`Sanity returned HTTP ${response.status}`);
+    const payload=await response.json();const docs=payload.result||[];
+    const one=type=>docs.find(d=>d._type===type&&d.published!==false);
+    const many=type=>docs.filter(d=>d._type===type&&d.published!==false).sort((a,b)=>(a.order||0)-(b.order||0));
+    const highlights=many('profileHighlight');
+    const highlightsEl=document.querySelector('#cms-highlights');
+    if(highlightsEl&&highlights.length){highlightsEl.innerHTML=highlights.map(item=>`<article class="glass"><h3>${esc(item.title||'')}</h3><p class="mono">${esc(item.summary||'')}</p></article>`).join('');}
+
+    const setText=(selector,value)=>{if(value){const el=document.querySelector(selector);if(el)el.textContent=value}};
+    const setPage=(type,sectionId)=>{const d=one(type),s=document.getElementById(sectionId);if(!d||!s)return;const h=s.querySelector('h2');if(h){if(d.eyebrow)h.querySelector('small')?.replaceChildren(document.createTextNode(d.eyebrow));if(d.heading){const small=h.querySelector('small');h.replaceChildren();if(small)h.append(small);h.append(document.createTextNode(d.heading));}}const body=s.querySelector('.grid article p');const text=plain(d.content);if(body&&text)body.textContent=text;};
+    setPage('aboutPage','about');setPage('professionalSummary','professional-summary');
+    const home=one('homePage');if(home){setText('#role',home.role);const h=document.querySelector('#home h1');if(h&&home.name){const parts=home.name.trim().split(/\s+/);h.replaceChildren(document.createTextNode(parts.slice(0,-1).join(' ')+' '));const span=document.createElement('span');span.textContent=parts.at(-1)||'';h.append(document.createElement('br'),span);}const intro=document.querySelector('#home .home-copy .mono');const t=plain(home.content);if(intro&&t)intro.textContent=t;const photo=imageUrl(home.profilePhoto?.asset?._ref);if(photo){const img=document.querySelector('#home .profile-photo');if(img)img.src=photo;}}
+    const education=many('education');if(education.length){const line=document.querySelector('#education #line');if(line){line.innerHTML=education.map(d=>`<article class="item rv"><i class="dot"></i><div class="glass"><h3>${esc(d.qualification||d.institution)}</h3><p class="mono">${esc(d.institution)}${d.field?' · '+esc(d.field):''}</p><p>${esc(plain(d.details))}</p><p class="mono">${esc(d.startDate||'')} ${d.endDate?'— '+esc(d.endDate):''}</p></div></article>`).join('');}}
+    const categories=many('skillCategory'),skills=many('skill');if(categories.length){const grid=document.querySelector('#skills .grid');if(grid)grid.innerHTML=categories.map(c=>{const entries=skills.filter(s=>s.category?._ref===c._id&&s.selected!==false);return `<article class="glass rv"><small class="badge">${esc(c.name)}</small><h3>${esc(c.name)}</h3><p class="mono">${esc(c.description||'')}</p><div class="tags">${entries.map(s=>`<span>${esc(s.name)}</span>`).join('')}</div></article>`}).join('');}
+    const renderCards=(type,target,empty)=>{const arr=many(type),el=document.querySelector(target);if(!el||!arr.length)return;el.innerHTML=arr.map(d=>{const img=imageUrl(d.image?.asset?._ref);const links=(d.links||[]).map(l=>`<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label||'View link')}</a>`).join('');return `<article class="glass rv">${img?`<img src="${img}" alt="${esc(d.image.alt||d.title)}" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px">`:''}<h3>${esc(d.title||d.name||d.eventName||'')}</h3><p>${esc(plain(d.description)||d.organization||d.role||'')}</p>${d.technologies?.length?`<div class="tags">${d.technologies.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<div class="row" style="margin-top:12px">${links}</div></article>`}).join('');};
+    renderCards('project','#projects .grid','');renderCards('experience','#experience .grid','');renderCards('certification','#credentials .grid','');renderCards('activity','#beyond .grid','');
+    const achievements=many('achievement'),cats=many('achievementCategory'),ach=document.querySelector('#cms-achievements');
+    if(ach){
+      const categoryNames=['General','Hackathons','Conferences & Research Papers'];
+      const categoryFor=a=>cats.find(c=>c._id===a.category?._ref)?.name||'General';
+      const card=a=>{const im=imageUrl(a.image?.asset?._ref);return `<article class="glass rv">${im?`<img src="${im}" alt="${esc(a.title||a.eventName||'Achievement')}" style="width:100%;max-height:200px;object-fit:cover;border-radius:12px">`:''}<h3>${esc(a.title||a.eventName||'Achievement')}</h3><p>${esc(plain(a.description))}</p>${(a.links||[]).map(l=>`<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label||'View')}</a>`).join(' ')}</article>`};
+      ach.innerHTML=categoryNames.map(name=>{
+        const items=achievements.filter(a=>categoryFor(a)===name);
+        return `<div class="achievement-group" style="grid-column:1/-1;margin-bottom:12px"><h3 style="margin:12px 0 16px"><span class="badge">${esc(name)}</span></h3><div class="grid">${items.length?items.map(card).join(''):`<p class="mono">No ${esc(name)} entries published yet.</p>`}</div></div>`;
+      }).join('');
+    }
+    const resume=one('resumePage'),res=document.querySelector('#cms-resume');if(resume&&res){const file=resume.docxFile?.asset?.url||resume.resumePdf?.asset?.url;if(file)res.innerHTML=`<article class="glass rv"><h3>${esc(resume.heading||'Resume')}</h3><p>${esc(plain(resume.content))}</p><a class="btn red" href="${esc(file)}" target="_blank" rel="noopener">${esc(resume.downloadLabel||'Download Resume')}</a></article>`;}
+    const contact=one('contactPage');if(contact){if(contact.email){setText('#contact-email-text',contact.email);const a=document.querySelector('#send-email-link');if(a)a.href='mailto:'+contact.email;}for(const [k,v] of [['linkedin',contact.linkedinUrl],['github',contact.githubUrl]])if(v)document.querySelectorAll(`[data-k="${k}"]`).forEach(a=>a.href=v);}
+    document.dispatchEvent(new Event('portfolio-cms-loaded'));
+  }catch(error){console.warn('Sanity CMS could not load; showing original portfolio content.',error);}
+})();
  </script>
  </body>
 </html>
